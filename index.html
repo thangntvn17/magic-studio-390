@@ -12,20 +12,30 @@ async function openStudio(){
  try{
   const raw=Uint8Array.from(atob(token.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0));
   const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
-  const res=await fetch('./app-d3d918725f2d3a22.bin',{credentials:'omit',referrerPolicy:'no-referrer'});
-  if(!res.ok)throw Error();
-  const bytes=Number(res.headers.get('content-length'));
-  let data;
-  if(bytes>0&&bytes<16*1024*1024&&res.body?.getReader){
-   data=new Uint8Array(bytes);
-   const reader=res.body.getReader();let pos=0;
-   while(true){
-    const {done,value}=await reader.read();if(done)break;
-    data.set(value,pos);pos+=value.length;
-    state.textContent='Đang tải thư viện · '+Math.round(100*pos/bytes)+'%';
+  const parts=[["app-5ad80611b4c4f41a.bin", 262144], ["app-feb6f88877a870a8.bin", 262144], ["app-674a2fba8dbf280e.bin", 262144], ["app-8832bf9e25d6b056.bin", 262144], ["app-4c1546be78df9fa2.bin", 262144], ["app-e3cc29e9512bb46d.bin", 262144], ["app-e8312d077f7e10b0.bin", 262144], ["app-d910ca63ace15864.bin", 262144], ["app-5170156fa4bce5bf.bin", 262144], ["app-4a9d73ba4486819f.bin", 262144], ["app-b6864a896547b1f6.bin", 262144], ["app-6973a2f2dfd05239.bin", 262144], ["app-22023166b7411c3e.bin", 262144], ["app-642f1b057a7149de.bin", 262144], ["app-a7a130768f35b1ff.bin", 131320]];
+  const total=parts.reduce((sum,p)=>sum+p[1],0),data=new Uint8Array(total);
+  let next=0,offset=0,loaded=0;
+  async function load(){
+   while(next<parts.length){
+    const [file,size]=parts[next++],start=offset;offset+=size;
+    for(let retry=0;retry<4;retry++){
+     const control=new AbortController(),timer=setTimeout(()=>control.abort(),30000);
+     try{
+      const res=await fetch('./'+file,{credentials:'omit',referrerPolicy:'no-referrer',signal:control.signal,cache:retry?'reload':'default'});
+      if(!res.ok)throw Error();
+      const bytes=new Uint8Array(await res.arrayBuffer());
+      if(bytes.length!==size)throw Error();
+      data.set(bytes,start);loaded+=size;
+      state.textContent='Đang tải thư viện · '+Math.round(100*loaded/total)+'%';
+      break;
+     }catch(e){
+      if(retry===3)throw e;
+      await new Promise(done=>setTimeout(done,500*(retry+1)))
+     }finally{clearTimeout(timer)}
+    }
    }
-   if(pos!==bytes)throw Error()
-  }else data=new Uint8Array(await res.arrayBuffer());
+  }
+  await Promise.all(Array.from({length:5},load));
   const page=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(0,12)},key,data.slice(12));
   const html=new TextDecoder().decode(page);
   document.open();document.write(html);document.close();
