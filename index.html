@@ -1,0 +1,24 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Watch Studio · 390</title>
+<style>body{background:#101317;color:#e9eff3;font:16px/1.6 system-ui;display:grid;place-content:center;min-height:90vh;margin:0 7vw}main{max-width:30em}strong{color:#4ce1c3;letter-spacing:2px}h1{font-size:clamp(28px,7vw,44px);line-height:1.15}p{color:#c4ccd4}</style>
+<main><strong>TLS-B19　 /　 390 × 390</strong><h1>Watch Studio</h1><p id="state">Đang mở thư viện…</p></main>
+<script>
+async function openStudio(){
+ const token=location.hash.slice(1),state=document.getElementById('state');
+ if(!/^[A-Za-z0-9_-]{43}$/.test(token)){
+  state.textContent='Hãy mở liên kết riêng đầy đủ, bao gồm phần sau dấu #. Không cần đăng nhập GitHub.';return
+ }
+ try{
+  const raw=Uint8Array.from(atob(token.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0));
+  const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+  const res=await fetch('./app-8e17fedee5ec3666.bin',{credentials:'omit',referrerPolicy:'no-referrer'});
+  if(!res.ok)throw Error();
+  const data=new Uint8Array(await res.arrayBuffer());
+  const page=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(0,12)},key,data.slice(12));
+  const html=new TextDecoder().decode(page);
+  document.open();document.write(html);document.close();
+ }catch{state.textContent='Chưa mở được thư viện. Kiểm tra mạng và dùng đúng liên kết riêng trong trình duyệt hỗ trợ Web Crypto.'}
+}
+openStudio();
+</script></html>
