@@ -12,9 +12,20 @@ async function openStudio(){
  try{
   const raw=Uint8Array.from(atob(token.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0));
   const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
-  const res=await fetch('./app-8e17fedee5ec3666.bin',{credentials:'omit',referrerPolicy:'no-referrer'});
+  const res=await fetch('./app-d3d918725f2d3a22.bin',{credentials:'omit',referrerPolicy:'no-referrer'});
   if(!res.ok)throw Error();
-  const data=new Uint8Array(await res.arrayBuffer());
+  const bytes=Number(res.headers.get('content-length'));
+  let data;
+  if(bytes>0&&bytes<16*1024*1024&&res.body?.getReader){
+   data=new Uint8Array(bytes);
+   const reader=res.body.getReader();let pos=0;
+   while(true){
+    const {done,value}=await reader.read();if(done)break;
+    data.set(value,pos);pos+=value.length;
+    state.textContent='Đang tải thư viện · '+Math.round(100*pos/bytes)+'%';
+   }
+   if(pos!==bytes)throw Error()
+  }else data=new Uint8Array(await res.arrayBuffer());
   const page=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(0,12)},key,data.slice(12));
   const html=new TextDecoder().decode(page);
   document.open();document.write(html);document.close();
