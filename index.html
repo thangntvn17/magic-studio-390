@@ -1,7 +1,7 @@
 <!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>Watch Studio · 390</title>
-<style>body{background:#101317;color:#e9eff3;font:16px/1.6 system-ui;display:grid;place-content:center;min-height:90vh;margin:0 7vw}main{max-width:30em}strong{color:#4ce1c3;letter-spacing:2px}h1{font-size:clamp(28px,7vw,44px);line-height:1.15}p{color:#c4ccd4}</style>
+<style>body{background:#f5f6f9;color:#191b21;font:16px/1.6 system-ui;display:grid;place-content:center;min-height:90vh;margin:0 7vw}main{max-width:30em}strong{color:#086be2;letter-spacing:2px}h1{font-size:clamp(28px,7vw,44px);line-height:1.15}p{color:#525c6e}</style>
 <main><strong>TLS-B19　 /　 390 × 390</strong><h1>Watch Studio</h1><p id="state">Đang mở thư viện…</p></main>
 <script>
 async function openStudio(){
@@ -12,7 +12,7 @@ async function openStudio(){
  try{
   const raw=Uint8Array.from(atob(token.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0));
   const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
-  const parts=[["app-b2d2b06f0ba9245c.bin", 262144], ["app-a0d150754b8e4838.bin", 262144], ["app-630f52639db3654a.bin", 262144], ["app-2b2db8f70e51b9bc.bin", 262144], ["app-0940e23fbc372553.bin", 262144], ["app-003418227d7f382d.bin", 262144], ["app-87e1a58b1c049e1f.bin", 262144], ["app-4feb9fb738fa4109.bin", 262144], ["app-1d4e42524348c4f2.bin", 262144], ["app-f7b4330da288818b.bin", 262144], ["app-b06b6c0eb9e7e107.bin", 262144], ["app-6fb1310201fc9346.bin", 262144], ["app-630dc74feb1970e0.bin", 262144], ["app-e69115afc21717f7.bin", 262144], ["app-1cabb4affc93d1b8.bin", 262144], ["app-0ff7f4c048c221ec.bin", 262144], ["app-8b190f18d8fe57e9.bin", 208395]];
+  const parts=[["app-e9cec7c0609991d3.bin", 262144], ["app-cb70604b63c4b8e6.bin", 262144], ["app-36dca6010ff065a3.bin", 262144], ["app-ff57d424c280f7ac.bin", 262144], ["app-69a27f97d4a4d187.bin", 262144], ["app-2b1afb504b8aa6df.bin", 262144], ["app-d0af55b4cb095693.bin", 262144], ["app-c8ac11cbad6ce396.bin", 262144], ["app-0f7c9fd1da4a764f.bin", 262144], ["app-6f2ad3aea6bf92d8.bin", 262144], ["app-d18c7182db2e23bd.bin", 262144], ["app-07a2b5db6a515a0b.bin", 262144], ["app-1456ed63079cbd4a.bin", 262144], ["app-332ee10ae5f72dd0.bin", 262144], ["app-927534913566a00e.bin", 262144], ["app-a2c02eb67e7fa150.bin", 262144], ["app-15f72e5844dd8832.bin", 262144], ["app-c1614dae23a70365.bin", 262144], ["app-7977cb7c132bb15c.bin", 262144], ["app-40458d6f4a92fa53.bin", 262144], ["app-ed19398421d63d03.bin", 262144], ["app-3e31e22b739ce225.bin", 262144], ["app-01ba49465365123c.bin", 262144], ["app-8273003bbd7529c7.bin", 262144], ["app-8008f5ac7e1dcb84.bin", 262144], ["app-3dbc740b69e944bb.bin", 262144], ["app-04d1342d264b9c50.bin", 262144], ["app-8def9959bd1c25b1.bin", 262144], ["app-f7d2803a7a95d42b.bin", 262144], ["app-e567f8794e1bdb20.bin", 262144], ["app-4ab9d37f09e5c1a7.bin", 262144], ["app-8127e17eb693875f.bin", 262144], ["app-9c6fc8d40154884e.bin", 262144], ["app-26631cfabc88d17c.bin", 262144], ["app-a7a2a5e5208d0424.bin", 262144], ["app-dcc29d4d89ee0a9b.bin", 262144], ["app-5cf55b60e4d5abf1.bin", 262144], ["app-c520d5c2a35a680b.bin", 262144], ["app-1a0dc6c3cc364786.bin", 262144], ["app-03e45879ded40328.bin", 262144], ["app-4303b47c0d5914e7.bin", 262096]];
   const total=parts.reduce((sum,p)=>sum+p[1],0),data=new Uint8Array(total);
   let next=0,offset=0,loaded=0;
   async function load(){
