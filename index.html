@@ -12,7 +12,7 @@ async function openStudio(){
  try{
   const raw=Uint8Array.from(atob(token.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0));
   const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
-  const parts=[["app-cd6b8f8500ccee7d.bin", 262144], ["app-9109e9b2a2fef505.bin", 262144], ["app-ff3d5abd7175453a.bin", 262144], ["app-e7dc3566418cc084.bin", 262144], ["app-65c50b831a60a2b6.bin", 262144], ["app-127359e040e78e0b.bin", 262144], ["app-1731f47b228e3d46.bin", 262144], ["app-7da123c96398e0be.bin", 262144], ["app-46ace05133dc8a1f.bin", 262144], ["app-418059c3990adc57.bin", 262144], ["app-a5cf294a5c7c9636.bin", 262144], ["app-1c81ac0a74e804de.bin", 262144], ["app-b127500cc3a9f8c5.bin", 262144], ["app-7e7108f8178d4e70.bin", 262144], ["app-0b9a52a864ccc4fb.bin", 135063]];
+  const parts=[["app-f78cbde919547224.bin", 262144], ["app-5109d783adce40d2.bin", 262144], ["app-ae9cf84f26990398.bin", 262144], ["app-3e2e83140a5d9522.bin", 262144], ["app-2494c351d72e645b.bin", 262144], ["app-9b4d04d63aa2fbee.bin", 262144], ["app-8389fa611330033c.bin", 262144], ["app-57ce5832afb1a8e5.bin", 262144], ["app-23a565bb1bfbf149.bin", 262144], ["app-b56ffc881956adea.bin", 262144], ["app-01b2a640acf7b873.bin", 262144], ["app-fe28481180072e92.bin", 262144], ["app-ff84e63c8ef3586f.bin", 262144], ["app-faaeba237b6d2538.bin", 262144], ["app-68b63384c247f998.bin", 152713]];
   const total=parts.reduce((sum,p)=>sum+p[1],0),data=new Uint8Array(total);
   let next=0,offset=0,loaded=0;
   async function load(){
